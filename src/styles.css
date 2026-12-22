@@ -77,6 +77,7 @@ body {
 .prompt { font-size: 17px; line-height: 1.45; margin: 12px 0; }
 
 .ecg-strip { width: 100%; height: auto; border-radius: 10px; margin: 8px 0; }
+.diagram { width: 100%; height: auto; border-radius: 10px; margin: 8px 0; border: 1px solid var(--border); }
 
 .choices { display: flex; flex-direction: column; gap: 10px; }
 .choice {
@@ -217,3 +218,7 @@ h3 { margin: 24px 0 10px; }
 
 .test-btn { width: 100%; margin-bottom: 14px; }
 .hint-note { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+
+.meta-right { display: flex; gap: 6px; align-items: center; }
+.kind-tag { font-size: 11px; color: var(--warn); border: 1px solid var(--warn); padding: 2px 8px; border-radius: 999px; }
+.zh { font-size: 14px; color: var(--muted); margin: -6px 0 12px; line-height: 1.5; }

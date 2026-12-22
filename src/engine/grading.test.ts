@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { normalize, expandAbbreviations, gradeAnswer } from "./grading";
+import { normalize, expandAbbreviations, gradeAnswer, gradeCalc } from "./grading";
 
 describe("normalize", () => {
   it("lowercases and strips punctuation", () => {
@@ -42,5 +42,34 @@ describe("gradeAnswer", () => {
   it("is case- and punctuation-insensitive", () => {
     const r = gradeAnswer("Epi!", ["epinephrine"]);
     expect(r.looksCorrect).toBe(true);
+  });
+});
+
+describe("gradeCalc", () => {
+  it("accepts a matching integer", () => {
+    const r = gradeCalc("200", 200);
+    expect(r.correct).toBe(true);
+    expect(r.parsed).toBe(200);
+  });
+  it("accepts a number with a unit suffix", () => {
+    expect(gradeCalc("200 gtts/min", 200).correct).toBe(true);
+  });
+  it("accepts a decimal", () => {
+    expect(gradeCalc("0.5", 0.5).correct).toBe(true);
+  });
+  it("accepts a leading-dot decimal", () => {
+    expect(gradeCalc(".5", 0.5).correct).toBe(true);
+  });
+  it("rejects a wrong number", () => {
+    expect(gradeCalc("40", 200).correct).toBe(false);
+  });
+  it("returns null when no number is present", () => {
+    const r = gradeCalc("abc", 200);
+    expect(r.parsed).toBeNull();
+    expect(r.correct).toBe(false);
+  });
+  it("respects a custom tolerance", () => {
+    expect(gradeCalc("200.5", 200, 0.5).correct).toBe(true);
+    expect(gradeCalc("201", 200, 0.5).correct).toBe(false);
   });
 });

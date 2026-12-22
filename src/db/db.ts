@@ -9,7 +9,7 @@ interface DeletedRecord {
   id: string;
 }
 
-class AclsDB extends Dexie {
+class EmaDB extends Dexie {
   userQuestions!: Table<Question, string>;
   overrides!: Table<OverrideRecord, string>;
   deletedIds!: Table<DeletedRecord, string>;
@@ -18,7 +18,7 @@ class AclsDB extends Dexie {
   settings!: Table<Settings, string>;
 
   constructor() {
-    super("acls-practice");
+    super("ema-battle-practice");
     this.version(1).stores({
       userQuestions: "id, category",
       overrides: "id",
@@ -30,4 +30,4 @@ class AclsDB extends Dexie {
   }
 }
 
-export const db = new AclsDB();
+export const db = new EmaDB();
