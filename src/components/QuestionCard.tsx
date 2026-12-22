@@ -13,8 +13,10 @@ const KIND_LABELS: Partial<Record<Question["kind"], string>> = {
 };
 
 function fillPrompt(q: Question): string {
-  if (q.blank) return q.prompt.replace(q.blank, "______");
-  return q.prompt;
+  if (!q.blank) return q.prompt;
+  const idx = q.prompt.toLowerCase().indexOf(q.blank.toLowerCase());
+  if (idx === -1) return q.prompt;
+  return q.prompt.slice(0, idx) + "______" + q.prompt.slice(idx + q.blank.length);
 }
 
 export function QuestionCard({ question, level, onAnswered }: {
