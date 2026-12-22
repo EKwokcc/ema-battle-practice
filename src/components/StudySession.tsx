@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Level, Question } from "../types";
+import type { Level, Question, StudyMode } from "../types";
 import { db } from "../db/db";
 import { initialSrsState, isDue, levelForBox, review } from "../engine/srs";
 import { QuestionCard } from "./QuestionCard";
@@ -7,8 +7,15 @@ import { shuffledIndices } from "../utils/shuffle";
 
 interface QueueItem {
   question: Question;
-  level: Level;
+  box: number;
 }
+
+const MODES: { id: StudyMode; label: string }[] = [
+  { id: "auto", label: "Auto" },
+  { id: "mc", label: "MC" },
+  { id: "fill", label: "Fill-in" },
+  { id: "open", label: "Long" },
+];
 
 export function StudySession({
   questions,
@@ -23,6 +30,7 @@ export function StudySession({
   const [index, setIndex] = useState(0);
   const [counts, setCounts] = useState({ correct: 0, incorrect: 0 });
   const [loading, setLoading] = useState(true);
+  const [mode, setMode] = useState<StudyMode>("auto");
   const requeued = useRef(new Set<string>());
 
   useEffect(() => {
@@ -41,7 +49,7 @@ export function StudySession({
         const dueNow = rows.filter(({ s }) => isDue(s));
         sample = dueNow.length > 0 ? dueNow : rows;
       }
-      setQueue(sample.map(({ q, s }) => ({ question: q, level: levelForBox(s.box) })));
+      setQueue(sample.map(({ q, s }) => ({ question: q, box: s.box })));
       setIndex(0);
       setCounts({ correct: 0, incorrect: 0 });
       setLoading(false);
@@ -72,6 +80,8 @@ export function StudySession({
     );
   }
 
+  const level: Level = mode === "auto" ? levelForBox(current.box) : mode;
+
   async function handleAnswered(knew: boolean) {
     const prev = (await db.srs.get(current.question.id)) ?? initialSrsState(current.question.id);
     await db.srs.put(review(prev, knew));
@@ -83,15 +93,31 @@ export function StudySession({
     }));
     if (!knew && !requeued.current.has(current.question.id)) {
       requeued.current.add(current.question.id);
-      setQueue((q) => [...q, { question: current.question, level: "mc" }]);
+      setQueue((q) => [...q, { question: current.question, box: 0 }]);
     }
     setIndex((i) => i + 1);
   }
 
   return (
     <div className="study">
+      <div className="mode-switch">
+        {MODES.map((m) => (
+          <button
+            key={m.id}
+            className={`chip ${mode === m.id ? "active" : ""}`}
+            onClick={() => setMode(m.id)}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
       <div className="progress">Card {index + 1} / {queue.length}</div>
-      <QuestionCard key={index} question={current.question} level={current.level} onAnswered={handleAnswered} />
+      <QuestionCard
+        key={`${index}:${mode}`}
+        question={current.question}
+        level={level}
+        onAnswered={handleAnswered}
+      />
     </div>
   );
 }

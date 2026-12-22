@@ -107,7 +107,12 @@ export function QuestionCard({ question, level, onAnswered }: {
           {level === "fill" && question.hint && (
             <div className="hint">Hint: {question.hint}</div>
           )}
-          <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your answer" rows={3} />
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder={level === "open" ? "Write your answer…" : "Type your answer"}
+            rows={level === "open" ? 8 : 3}
+          />
           {!revealed && (
             <button className="btn btn-primary" onClick={submitText} disabled={!text.trim()}>
               Check answer

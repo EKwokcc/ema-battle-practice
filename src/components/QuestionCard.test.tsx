@@ -24,7 +24,7 @@ describe("QuestionCard", () => {
   it("reveals answer and self-judgment after typing an open answer", () => {
     const onAnswered = vi.fn();
     render(<QuestionCard question={q} level="open" onAnswered={onAnswered} />);
-    fireEvent.change(screen.getByPlaceholderText("Type your answer"), {
+    fireEvent.change(screen.getByPlaceholderText("Write your answer…"), {
       target: { value: "hypovolemic" },
     });
     fireEvent.click(screen.getByText("Check answer"));

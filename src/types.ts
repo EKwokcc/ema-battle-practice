@@ -10,6 +10,9 @@ export type Category =
 
 export type Level = "mc" | "fill" | "open";
 
+/** Manual study-mode override: "auto" defers to the SRS box, the rest force a form. */
+export type StudyMode = "auto" | Level;
+
 export type QuestionKind = "fact" | "scenario" | "calc" | "image";
 
 export type RhythmId =

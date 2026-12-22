@@ -144,6 +144,8 @@ textarea { resize: vertical; }
 
 .progress { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
 
+.mode-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
 .empty, .session-done { text-align: center; padding: 40px 16px; color: var(--muted); }
 .session-done h2 { color: var(--text); }
 
