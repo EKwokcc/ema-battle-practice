@@ -47,7 +47,9 @@ export function StudySession({
         sample = idx.map((i) => rows[i]);
       } else {
         const dueNow = rows.filter(({ s }) => isDue(s));
-        sample = dueNow.length > 0 ? dueNow : rows;
+        const pool = dueNow.length > 0 ? dueNow : rows;
+        const idx = shuffledIndices(pool.length);
+        sample = idx.map((i) => pool[i]);
       }
       setQueue(sample.map(({ q, s }) => ({ question: q, box: s.box })));
       setIndex(0);
