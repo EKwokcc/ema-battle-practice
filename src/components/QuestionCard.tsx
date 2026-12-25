@@ -69,11 +69,9 @@ export function QuestionCard({ question, level, onAnswered }: {
         <img className="diagram" src={question.image.src} alt={question.image.alt ?? "Diagram"} />
       )}
       <p className="prompt">{prompt}</p>
-      {question.zh && <p className="zh">{question.zh}</p>}
 
       {isCalc ? (
         <div className="open-input">
-          {question.hint && <div className="hint">Hint: {question.hint}</div>}
           <input
             inputMode="decimal"
             value={text}
@@ -106,9 +104,6 @@ export function QuestionCard({ question, level, onAnswered }: {
         </div>
       ) : (
         <div className="open-input">
-          {level === "fill" && question.hint && (
-            <div className="hint">Hint: {question.hint}</div>
-          )}
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
